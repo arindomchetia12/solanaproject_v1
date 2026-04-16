@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Solana DeFi Vault & AI Agent</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./src/style.css">
+    
+    <!-- Solana Web3.js from CDN (since wallet.js uses window.solanaWeb3) -->
+    <script src="https://unpkg.com/@solana/web3.js@latest/lib/index.iife.min.js"></script>
+</head>
+<body>
+    <div class="app-background"></div>
+    <div class="glass-overlay"></div>
+
+    <main class="app-container">
+        <header class="app-header">
+            <div class="logo-area">
+                <div class="logo-icon"></div>
+                <h1>DeFi <span class="accent">Vault</span></h1>
+            </div>
+            <div id="status-badge" class="status-badge disconnected">○ Disconnected</div>
+        </header>
+
+        <!-- Wallet Connection Section -->
+        <section id="wallet-section" class="panel connection-panel">
+            <h2>Welcome to the Future of Finance</h2>
+            <p>Connect your Phantom wallet to manage your assets, request loans, and unleash our AI-driven financial agent.</p>
+            <button id="connect-btn" class="btn primary-btn pulse-effect">
+                <span class="btn-text">Connect Wallet</span>
+            </button>
+        </section>
+
+        <!-- Dashboard Section -->
+        <section id="dashboard-section" class="dashboard-panel hidden">
+            <div class="dashboard-grid">
+                
+                <!-- Balance & Wallet Card -->
+                <div class="card glass-card info-card">
+                    <div class="card-header">
+                        <h3>Your Vault</h3>
+                        <button id="disconnect-btn" class="btn icon-btn" title="Disconnect">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg>
+                        </button>
+                    </div>
+                    <div class="wallet-info">
+                        <span class="label">Wallet Address</span>
+                        <div class="address-box" id="wallet-addr">--</div>
+                    </div>
+                    <div class="balance-info">
+                        <span class="label">Total Balance (SOL)</span>
+                        <div class="balance-amount">
+                            <span id="balance-value">0.0000</span>
+                            <button id="refresh-btn" class="btn text-btn">Refresh</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Actions Card -->
+                <div class="card glass-card actions-card">
+                    <div class="card-header">
+                        <h3>Operations</h3>
+                    </div>
+                    <div class="btn-group">
+                        <button id="request-loan-btn" class="btn secondary-btn">
+                            <span class="btn-text">Request 10 USDC Loan</span>
+                        </button>
+                        <button id="repay-loan-btn" class="btn outline-btn">
+                            <span class="btn-text">Repay 5 USDC</span>
+                        </button>
+                    </div>
+
+                    <div class="agent-section">
+                        <h4>AI Financial Agent</h4>
+                        <p class="sub-text">Let AI determine the best action based on your balance.</p>
+                        <button id="run-agent-btn" class="btn magic-btn">
+                            <span class="btn-text">Run AI Agent</span>
+                        </button>
+                    </div>
+                    
+                    <div id="agent-card" class="agent-result-card hidden">
+                        <div class="decision-header">
+                            <span class="decision-icon">🧠</span>
+                            <span id="agent-decision" class="decision-text"></span>
+                        </div>
+                        <p id="agent-explanation" class="decision-subtext"></p>
+                    </div>
+                </div>
+
+                <!-- Log Card -->
+                <div class="card glass-card log-card">
+                    <div class="card-header">
+                        <h3>Transaction Log</h3>
+                    </div>
+                    <div id="tx-log" class="tx-log-container">
+                        <!-- Logs go here -->
+                    </div>
+                </div>
+
+            </div>
+        </section>
+    </main>
+
+    <script type="module" src="./src/app.js"></script>
+</body>
+</html>
